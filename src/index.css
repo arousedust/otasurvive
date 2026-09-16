@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a0f;
+  color: #e5e5f0;
+  font-family: 'Noto Sans SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #13131c;
+}
+::-webkit-scrollbar-thumb {
+  background: #ff2d95;
+  border-radius: 3px;
+}
+
+/* 扫描线背景 */
+.scanline-bg {
+  position: relative;
+  overflow: hidden;
+}
+.scanline-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 故障文字效果 */
+.glitch-text {
+  text-shadow:
+    2px 0 #ff2d95,
+    -2px 0 #00e5ff;
+  animation: glitch 3s infinite;
+}
+@keyframes glitch {
+  0%, 90%, 100% { text-shadow: 2px 0 #ff2d95, -2px 0 #00e5ff; }
+  92% { text-shadow: -2px 0 #ff2d95, 2px 0 #00e5ff; }
+  94% { text-shadow: 2px 2px #ff2d95, -2px -2px #00e5ff; }
+}
+
+/* 资源条渐变 */
+.resource-bar {
+  background: linear-gradient(90deg, currentColor 0%, currentColor 100%);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 按钮按压反馈 */
+.btn-press {
+  transition: all 0.15s ease;
+}
+.btn-press:active {
+  transform: scale(0.97);
+}
